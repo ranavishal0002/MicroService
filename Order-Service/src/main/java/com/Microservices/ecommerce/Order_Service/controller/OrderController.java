@@ -21,6 +21,11 @@ public class OrderController {
 
     private final OrderService orderService;
 
+    @GetMapping("/getOrders")
+    public String fetchFromInventoryService(){
+        return "Hello from Order-Service";
+    }
+
     @GetMapping
     public ResponseEntity<List<OrderRequestDto>> getAllOrders() {
         log.info("Fetching all info via controller");
