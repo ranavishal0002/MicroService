@@ -21,5 +21,5 @@ public class ProductEntity {
 
     private Double price;
 
-    private Integer stock;
+    private Double stock;
 }

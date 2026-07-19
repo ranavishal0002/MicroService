@@ -13,8 +13,8 @@ public class AppConfig {
         return new ModelMapper();
     }
 
-    @Bean
-    public RestClient restClient(){
-        return RestClient.builder().build() ;
-    }
+//    @Bean
+//    public RestClient restClient(){
+//        return RestClient.builder().build() ;
+//    }
 }

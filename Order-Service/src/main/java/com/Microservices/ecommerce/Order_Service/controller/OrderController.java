@@ -1,15 +1,14 @@
 package com.Microservices.ecommerce.Order_Service.controller;
 
 
+import com.Microservices.ecommerce.Order_Service.clients.InventoryFeignClient;
 import com.Microservices.ecommerce.Order_Service.dto.OrderRequestDto;
+import com.Microservices.ecommerce.Order_Service.dto.OrderRequestItemDto;
 import com.Microservices.ecommerce.Order_Service.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -22,8 +21,14 @@ public class OrderController {
     private final OrderService orderService;
 
     @GetMapping("/getOrders")
-    public String fetchFromInventoryService(){
+    public String fetchFromInventoryService() {
         return "Hello from Order-Service";
+    }
+
+    @PostMapping("/create-order")
+    public ResponseEntity<OrderRequestDto> createdOrder(@RequestBody OrderRequestDto orderRequestDto){
+       OrderRequestDto orderRequestDto1 = orderService.createOrder(orderRequestDto);
+       return ResponseEntity.ok(orderRequestDto1);
     }
 
     @GetMapping
